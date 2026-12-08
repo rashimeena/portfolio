@@ -20,7 +20,14 @@ class HomeSection extends StatefulWidget {
 }
 
 class _HomeSectionState extends State<HomeSection> {
+  final ValueNotifier<Offset?> _cursorNotifier = ValueNotifier<Offset?>(null);
   bool _isImageHovered = false;
+
+  @override
+  void dispose() {
+    _cursorNotifier.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,10 +35,18 @@ class _HomeSectionState extends State<HomeSection> {
     final size = MediaQuery.of(context).size;
     final neonBlue = theme.colorScheme.primary;
 
-    return Stack(
-      children: [
-        const Positioned.fill(child: AnimatedBackground()),
-       Container(
+    return MouseRegion(
+      onHover: (event) => _cursorNotifier.value = event.localPosition,
+      onExit: (_) => _cursorNotifier.value = null,
+      child: Listener(
+        behavior: HitTestBehavior.translucent,
+        onPointerMove: (event) => _cursorNotifier.value = event.localPosition,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: AnimatedBackground(cursorNotifier: _cursorNotifier),
+            ),
+            Container(
         padding: const EdgeInsets.symmetric(vertical: 80, horizontal: 28),
         constraints: BoxConstraints(minHeight: size.height * 0.8),
         child: Center(
@@ -106,6 +121,8 @@ class _HomeSectionState extends State<HomeSection> {
         ),
       ),
       ],
+        ),
+      ),
     );
   }
 

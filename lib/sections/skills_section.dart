@@ -14,33 +14,47 @@ class _SkillsSectionState extends State<SkillsSection> {
 
   // Categorized skills for better organization
   final Map<String, List<String>> skillCategories = const {
-    'Mobile Development': [
-      'Flutter',
+    'Languages': [
       'Dart',
-      'Android Studio',
-      'Jetpack Compose',
-      'Kotlin',
-    ],
-    'State Management & Backend': [
-      'Riverpod',
-      'Provider',
-      'Firebase',
-      'REST APIs',
-    ],
-    'Programming Languages': [
       'Java',
-      'CPP',
-      'Dart',
-    ],
-    'Web & Design': [
+      'Kotlin',
+      'JavaScript',
       'HTML',
       'CSS',
-      'Javascript',
-      'UI/UX',
+      'CPP',
     ],
-    'Tools & Other': [
+    'Mobile Development': [
+      'Flutter',
+      'Jetpack Compose',
+      'Android Studio',
+    ],
+    'Architecture & State': [
+      'Clean Architecture',
+      'MVVM',
+      'BLoC',
+      'Riverpod',
+      'Provider',
+    ],
+    'Backend & APIs': [
+      'Firebase',
+      'Firestore',
+      'REST APIs',
+      'Dio',
+      'OAuth',
+    ],
+    'Web & Full-Stack': [
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'React',
+    ],
+    'Tools & Core CS': [
       'Git & GitHub',
+      'Postman',
       'DSA',
+      'OOP',
+      'Problem Solving',
+      'UI/UX',
     ],
   };
 
@@ -48,21 +62,34 @@ class _SkillsSectionState extends State<SkillsSection> {
   final List<String> allSkills = const [
     'Flutter',
     'Dart',
-    'Firebase',
+    'BLoC',
     'Riverpod',
     'Provider',
+    'Clean Architecture',
+    'MVVM',
+    'Firebase',
+    'Firestore',
     'REST APIs',
-    'UI/UX',
-    'Git & GitHub',
-    'Java',
-    'DSA',
-    'CPP',
-    'Android Studio',
+    'Dio',
+    'OAuth',
     'Jetpack Compose',
     'Kotlin',
+    'Java',
+    'JavaScript',
     'HTML',
     'CSS',
-    'Javascript',
+    'Node.js',
+    'Express.js',
+    'MongoDB',
+    'React',
+    'Git & GitHub',
+    'Postman',
+    'Android Studio',
+    'DSA',
+    'OOP',
+    'Problem Solving',
+    'UI/UX',
+    'CPP',
   ];
 
   @override
@@ -172,8 +199,11 @@ class _SkillsSectionState extends State<SkillsSection> {
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOut,
         // Transform scale on hover
-        transform: Matrix4.identity()
-          ..scale(isHovered ? 1.15 : 1.0), // 15% larger on hover
+        transform: Matrix4.diagonal3Values(
+          isHovered ? 1.15 : 1.0,
+          isHovered ? 1.15 : 1.0,
+          1.0,
+        ), // 15% larger on hover
         child: Container(
           padding: const EdgeInsets.symmetric(
             horizontal: 20,
