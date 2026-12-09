@@ -192,7 +192,7 @@ class _AboutSectionState extends State<AboutSection> {
 
           // Description text
           Text(
-            "I'm a third-year Computer Science student at RGPV who loves building meaningful digital products through code. I enjoy creating mobile and web applications that feel simple, intuitive, and reliable, focusing on both the user experience and the logic behind it.",
+            "I'm a final-year B.Tech (Computer Science & Business Systems) student at RGPV and a Flutter developer with hands-on experience building production-grade mobile apps—including a freelance veterinary clinic app and a women's safety app live on the Google Play Store.",
             style: theme.textTheme.bodyLarge?.copyWith(
               fontSize: 16,
               height: 1.8,
@@ -200,7 +200,7 @@ class _AboutSectionState extends State<AboutSection> {
           ),
           const SizedBox(height: 16),
           Text(
-            "Curious by nature and driven by constant learning, I like exploring how ideas turn into real-world applications, improving performance, refining design, and solving problems along the way. My goal is to build digital experiences that are not just functional, but genuinely useful and impactful.",
+            "Currently working as a Flutter Developer Intern, I focus on clean, scalable UI, state management (BLoC, Riverpod), and reliable API integration. Driven by curiosity and continuous learning, I love turning real-world ideas into intuitive, high-performing digital products.",
             style: theme.textTheme.bodyLarge?.copyWith(
               fontSize: 16,
               height: 1.8,
@@ -217,7 +217,7 @@ class _AboutSectionState extends State<AboutSection> {
       {
         'icon': Icons.school_outlined,
         'title': 'Education',
-        'content': 'B.Tech in CSBS\nRGPV University\n2023 - 2027',
+        'content': 'B.Tech in CSBS (Final Year)\nSOIT, RGPV • CGPA: 8.35\n2023 - 2027',
         'color': neonBlue,
       },
       {
